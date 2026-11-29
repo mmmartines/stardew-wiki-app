@@ -13,7 +13,7 @@ never monetized and is clearly unofficial.
 
 - **No ads, no purchases, no accounts, no data collection.** See the [privacy policy](docs/privacy.html).
 - Pages are loaded live from the wiki and shown with a link to the original page and its edit history; nothing is re-hosted.
-- [Google Play](https://play.google.com/store/apps/details?id=io.github.mmmartines.guiadovale) (Android). An iOS version is in testing.
+- Download: [Google Play](https://play.google.com/store/apps/details?id=io.github.mmmartines.guiadovale) (Android) · [App Store](https://apps.apple.com/app/id6838868077) (iPhone and iPad)
 
 ### Features
 - The wiki's 12 languages: pt, en, es, fr, de, it, hu, ru, tr, ja, ko, zh
@@ -24,7 +24,7 @@ never monetized and is clearly unofficial.
 
 ### Repository layout
 - `android/` — Android app (Kotlin), published on Google Play
-- `ios/` — iOS app (SwiftUI), reusing the page CSS/JS and texts from Android
+- `ios/` — iOS app (SwiftUI), published on the App Store, reusing the page CSS/JS and texts from Android
 - `docs/` — privacy policy (GitHub Pages)
 
 ### Contact
@@ -42,6 +42,8 @@ Stardew Valley foi criado por **Eric Barone (ConcernedApe)**. Todo o conteúdo v
 seus contribuidores, sob [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) (exceto imagens, arte e
 lore do desenvolvedor, que são da ConcernedApe). Este app não tem ligação nem endosso da ConcernedApe.
 
+Baixe: [Google Play](https://play.google.com/store/apps/details?id=io.github.mmmartines.guiadovale) (Android) · [App Store](https://apps.apple.com/app/id6838868077) (iPhone e iPad)
+
 ## Recursos
 - 12 idiomas, os mesmos da wiki: pt, en, es, fr, de, it, hu, ru, tr, ja, ko, zh (interface completa em pt, en e es; tela de boas-vindas nos 12)
 - Menu por seções, busca instantânea e no texto completo, todas as páginas e categorias
@@ -52,7 +54,7 @@ lore do desenvolvedor, que são da ConcernedApe). Este app não tem ligação ne
 
 ## Estrutura
 - `android/` — app Android (Kotlin), publicado no Google Play
-- `ios/` — app iOS (SwiftUI), em teste; reaproveita o CSS/JS das páginas e os textos do Android
+- `ios/` — app iOS (SwiftUI), publicado na App Store; reaproveita o CSS/JS das páginas e os textos do Android
 
 ## Builds
 Cada envio para `main` compila no GitHub Actions e publica no branch `apk`:
