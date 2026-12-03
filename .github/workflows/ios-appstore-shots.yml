@@ -84,6 +84,7 @@ jobs:
               shot 04-categorias 28 -screen list
               shot 05-idiomas 8 -screen lang
               shot 06-favoritos 8 -screen favorites -page "$PAGE"
+              shot 08-mod-sve 30 -screen article -page Sophia -src sve   # página de mod (com o botão Traduzir)
               xcrun simctl ui "$UDID" appearance dark
               shot 07-escuro 16 -screen home
               xcrun simctl ui "$UDID" appearance light
