@@ -31,7 +31,7 @@ The list lives in [`Wikis.kt`](android/app/src/main/java/com/stardew/wikipt/Wiki
 - **Live and read-only:** pages are loaded from each mod's wiki through the standard MediaWiki API, with a small delay between requests. Nothing is copied to a server; pages a player opens are cached only on their own phone for offline reading.
 - **Credit and license:** every mod page says which mod it belongs to ("Mod: Sunberry Village"), credits the mod's wiki and its contributors, shows the wiki's license (CC BY-SA 4.0) and links to the original page and its edit history. The About screen links to each mod wiki.
 - **Players choose:** a "My mods" screen lets players pick the mods they play; only those appear on the home screen and in search.
-- **Non-English players:** names of base-game things (items, villagers, seasons) come from the official wiki in the player's language. The rest of the text can be machine-translated **on the device** (Google ML Kit on Android, Apple Translation on iOS 18+), always marked "automatic translation" with a "see original" button. Translations stay under CC BY-SA 4.0.
+- **Non-English players:** names of base-game things (items, villagers, seasons) come from the official wiki in the player's language. If the player taps "Translate", the rest of the text is machine-translated **on the device** (Google ML Kit on Android, Apple Translation on iOS 18+), always marked "automatic translation" with a "see original" button. Translations stay under CC BY-SA 4.0.
 - **Mod authors:** if you'd like your mod added, changed or removed, [open an issue](https://github.com/mmmartines/stardew-wiki-app/issues).
 
 ### Repository layout
@@ -59,7 +59,7 @@ Baixe: [Google Play](https://play.google.com/store/apps/details?id=io.github.mmm
 ## Wikis dos mods (versão 1.8.0)
 Seções opcionais para as wikis de mods de expansão, **só dos mods cujos autores autorizaram**: por enquanto, Sunberry Village e Stardew Valley Expanded.
 Outros mods só entram se os autores autorizarem.
-As páginas são lidas ao vivo, com crédito, licença (CC BY-SA 4.0), link para o original e tradução automática sempre identificada.
+As páginas são lidas ao vivo, com crédito, licença (CC BY-SA 4.0), link para o original e tradução automática só quando a pessoa toca em "Traduzir", sempre identificada.
 
 ## Recursos
 - 12 idiomas, os mesmos da wiki: pt, en, es, fr, de, it, hu, ru, tr, ja, ko, zh (interface completa em pt, en e es; tela de boas-vindas nos 12)

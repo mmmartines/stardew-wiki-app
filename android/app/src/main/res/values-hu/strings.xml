@@ -54,7 +54,7 @@
     <string name="mt_notice">Automatikus fordítás angolból (hibákat tartalmazhat)</string>
     <string name="mt_original_shown">Eredeti angolul</string>
     <string name="mt_see_original">Eredeti megtekintése</string>
-    <string name="mt_see_translation">Fordítás megtekintése</string>
+    <string name="mt_see_translation">Fordítás</string>
     <string name="my_mods">Saját modok</string>
     <string name="my_mods_hint">Jelöld be a modokat, amelyekkel játszol. Csak ezek jelennek meg a kezdőképernyőn és a keresésben.</string>
     <string name="my_mods_add">Modok hozzáadása</string>

@@ -60,6 +60,7 @@ struct WebView: UIViewRepresentable {
             done: function(){ post('done', 0); }
           };
           window.Zoom = { state: function(o){ post('zoom', o ? 1 : 0); } };
+          window.MT = { request: function(){ post('translate', 0); } };
         })();
         """
         ucc.addUserScript(WKUserScript(source: bridge, injectionTime: .atDocumentStart, forMainFrameOnly: true))

@@ -128,6 +128,10 @@ class ArticleActivity : AppCompatActivity() {
             @android.webkit.JavascriptInterface
             fun state(open: Boolean) = runOnUiThread { closeZoom.isEnabled = open }
         }, "Zoom")
+        web.addJavascriptInterface(object {
+            @android.webkit.JavascriptInterface
+            fun request() = runOnUiThread { page?.let { p -> if (Glossary.applies(wiki)) autoTranslate(p) } }
+        }, "MT")
         load(force = false)
     }
 
@@ -247,7 +251,7 @@ class ArticleActivity : AppCompatActivity() {
         val titles = Glossary.titles(p.html)
         val missing = if (Net.online()) Glossary.missing(this, lang, titles) else emptyList()
         val needTerms = Net.online() && !Glossary.hasTerms(this, lang)
-        if (missing.isEmpty() && !needTerms) { autoTranslate(p); return }
+        if (missing.isEmpty() && !needTerms) { offerTranslate(); return }
         runAsync({
             // termos da wiki (uma vez por idioma) e nomes do jogo citados na página; um erro não impede o outro
             if (needTerms) try { Glossary.fetchTerms(this, lang) } catch (_: Exception) {}
@@ -259,11 +263,17 @@ class ArticleActivity : AppCompatActivity() {
                 web.evaluateJavascript("window.__gloss&&__gloss(" + json + "," + JSONObject.quote(Lang.base()) + ");" +
                     "window.__setTerms&&__setTerms(" + Glossary.termsJson(this, lang) + ")", null)
             }
-            autoTranslate(p) // o texto é traduzido depois dos nomes e termos do jogo, que ficam como na wiki oficial
+            offerTranslate() // o botão "Traduzir" aparece depois dos nomes e termos do jogo, que ficam como na wiki oficial
         }
     }
 
-    /** Tradução automática do texto da página do mod, com aviso na própria página e opção de ver o original. */
+    /** Mostra na página do mod o botão "Traduzir". Nada é traduzido sem a pessoa pedir. */
+    private fun offerTranslate() {
+        if (AutoTranslate.target(Lang.code) == null) return
+        web.evaluateJavascript("window.__mtOffer&&__mtOffer()", null)
+    }
+
+    /** Tradução automática do texto da página do mod (quando a pessoa toca em "Traduzir"), com aviso e opção de ver o original. */
     private fun autoTranslate(p: Page) {
         val lang = Lang.code
         if (AutoTranslate.target(lang) == null) return

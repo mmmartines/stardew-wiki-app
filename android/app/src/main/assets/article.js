@@ -516,12 +516,13 @@
   if (window.__glossInit) window.__gloss(window.__glossInit.map, window.__glossInit.base);
 })();
 
-/* Páginas dos mods: tradução automática do texto (feita no aparelho pelo app).
-   __mtCollect() devolve os textos da página; o app traduz e chama __mtApply(lista).
+/* Páginas dos mods: tradução automática do texto (feita no aparelho pelo app), só quando a pessoa pede.
+   O app chama __mtOffer() para mostrar o botão "Traduzir"; o toque chama MT.request() no app, que pega
+   os textos com __mtCollect(), traduz e devolve com __mtApply(lista).
    A faixa no topo avisa que é tradução automática e alterna com o original. */
 (function () {
   var T = window.__t || {};
-  var nodes = [], orig = [], trans = null, showing = false;
+  var nodes = [], orig = [], trans = null, showing = false, asked = false;
   var fixed = [];   // tradução já conhecida (termo da wiki oficial), sem passar pelo tradutor automático
   var pending = []; // índices que vão para o tradutor automático
   var terms = {}, lower = {};
@@ -575,7 +576,14 @@
     var a = document.createElement('button');
     a.className = 'mt-toggle';
     a.textContent = showing ? (T.mtSeeOriginal || 'See original') : (T.mtSeeTranslation || 'Translate');
-    a.onclick = function () { set(!showing); };
+    a.onclick = function () {
+      if (trans) { set(!showing); return; }
+      // ainda não traduzida: só agora pede ao app (a tradução é feita quando a pessoa toca em "Traduzir")
+      if (asked) return;
+      asked = true;
+      render('working');
+      try { window.MT.request(); } catch (e) { asked = false; render('offer'); }
+    };
     b.appendChild(s); b.appendChild(document.createTextNode(' · ')); b.appendChild(a);
   }
 
@@ -585,6 +593,15 @@
     for (var i = 0; i < nodes.length; i++) nodes[i].nodeValue = on ? trans[i] : orig[i];
     render('done');
   }
+
+  /** Página de mod em outro idioma: mostra a faixa com o botão "Traduzir"; nada é traduzido sem o toque. */
+  window.__mtOffer = function () {
+    if (trans || asked) return;
+    showing = false;
+    render('offer');
+  };
+
+  function failed() { asked = false; trans = null; showing = false; render('offer'); }
 
   window.__mtCollect = function () {
     nodes = []; orig = [];
@@ -611,13 +628,13 @@
       fixed.push(tm);
       if (!tm) { pending.push(nodes.length - 1); out.push(n.nodeValue); }
     }
-    if (nodes.length) render('working');
+    if (nodes.length) render('working'); else { var b = document.getElementById('mt-bar'); if (b) b.remove(); }
     if (!out.length && nodes.length) setTimeout(function () { window.__mtApply([]); }, 0);
     return out;
   };
 
   window.__mtApply = function (list) {
-    if (!list || list.length !== pending.length) { var b = document.getElementById('mt-bar'); if (b) b.remove(); return; }
+    if (!list || list.length !== pending.length) { failed(); return; }
     var got = {};
     for (var j = 0; j < pending.length; j++) got[pending[j]] = list[j];
     trans = [];
@@ -630,5 +647,5 @@
     set(true);
   };
 
-  window.__mtFail = function () { var b = document.getElementById('mt-bar'); if (b) b.remove(); };
+  window.__mtFail = function () { failed(); };
 })();
