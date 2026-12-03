@@ -2,7 +2,7 @@ import Foundation
 
 /// Uma wiki que o app sabe ler: a oficial (no idioma escolhido) ou a de um mod de expansão (igual ao Android).
 /// `key` identifica a wiki em favoritos, histórico e cache: na oficial é o código do idioma ("pt", "en"…),
-/// nos mods é um código próprio de 3 letras ("sve", "rsv"…).
+/// nos mods é um código próprio de 3 letras ("sve", "sbv").
 struct Source: Hashable {
     let key: String
     let mod: Bool
@@ -62,32 +62,16 @@ enum Sources {
     }
 
     /// Mods de expansão com wiki própria (os mesmos do Android, em inglês, no wiki.gg).
-    /// Mods com autorização dos autores para aparecer no app (igual ao Android). Os outros ficam prontos no código,
-    /// mas só entram quando o autor autorizar.
-    ///  - sbv Sunberry Village: skellady, 25/11/2026
+    /// Só entram mods com autorização dos autores:
     ///  - sve Stardew Valley Expanded: FlashShifter, 02/12/2026
-    ///  - fora a pedido: esc East Scarp (Lemurkat pediu em 28/11/2026 para não incluir por ora)
-    ///  - aguardando: rsv (Rafseazz), mtv (Lumisteria pediu para falar de novo em dez/2026)
-    private static let approved: Set<String> = ["sbv", "sve"]
-
-    static let mods: [Source] = allMods.filter { approved.contains($0.key) }
-
-    private static let allMods: [Source] = [
+    ///  - sbv Sunberry Village: skellady, 25/11/2026
+    static let mods: [Source] = [
         gg("sve", "stardewvalleyexpanded", "Stardew Valley Expanded", "SVE", "🌲",
            ["Villagers", "Locations", "Festivals", "Quests", "Letters", "Crops", "Trees", "Fish", "Crafting",
             "Buildings", "Furniture", "Shops", "Bundles", "Monsters", "Weapons", "Artifacts"]),
-        gg("rsv", "ridgesidevillage", "Ridgeside Village", "Ridgeside", "⛰️",
-           ["Villagers", "Quests", "Festivals", "All Letters", "Fish", "Foraging", "Fruit Trees", "Cooking",
-            "Items", "Monsters", "Weapons", "Compatibility"]),
         gg("sbv", "sunberryvillage", "Sunberry Village", "Sunberry", "🫐",
            ["Villagers", "Locations", "Festivals", "Quests", "Special Orders", "Letters", "Crops", "Fish", "Cooking",
             "Crafting", "Artisan Goods", "Shops", "Monsters", "Weapons", "Artifacts", "Compatibility"]),
-        gg("esc", "eastscarp", "East Scarp", "East Scarp", "🌊",
-           ["Villagers", "Locations", "Festivals", "Quests", "Special Orders", "Letters", "Animals", "Crops", "Fish",
-            "Crafting", "Shops", "Compatibility"]),
-        gg("mtv", "visitmountvapius", "Visit Mount Vapius", "Vapius", "🏔️",
-           ["Villagers", "Locations", "Events", "Quests", "Animals", "Crops", "Trees", "Foraging", "Fish", "Cooking",
-            "Crafting", "Artisan Goods", "Buildings", "Furniture", "Clothing", "Bundles", "Monsters", "Minerals", "Artifacts"]),
     ]
 
     static func base(_ lang: String = Lang.code) -> Source {

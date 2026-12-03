@@ -24,7 +24,7 @@ never monetized and is clearly unofficial.
 
 ### Expansion mod wikis
 Version 1.8.0 adds optional sections for expansion mod wikis hosted on wiki.gg, **only for mods whose authors agreed**:
-currently **Sunberry Village** and **Stardew Valley Expanded**. Other mods are ready in the code but stay off unless their authors say yes.
+currently **Sunberry Village** and **Stardew Valley Expanded**. Other mods are only added if their authors say yes.
 The list lives in [`Wikis.kt`](android/app/src/main/java/com/stardew/wikipt/Wikis.kt) (Android) and
 [`Sources.swift`](ios/GuiaDoVale/Core/Sources.swift) (iOS); adding or removing a mod is a one-line change.
 
@@ -58,7 +58,7 @@ Baixe: [Google Play](https://play.google.com/store/apps/details?id=io.github.mmm
 
 ## Wikis dos mods (versão 1.8.0)
 Seções opcionais para as wikis de mods de expansão, **só dos mods cujos autores autorizaram**: por enquanto, Sunberry Village e Stardew Valley Expanded.
-Os outros estão prontos no código, mas só entram se os autores autorizarem.
+Outros mods só entram se os autores autorizarem.
 As páginas são lidas ao vivo, com crédito, licença (CC BY-SA 4.0), link para o original e tradução automática sempre identificada.
 
 ## Recursos

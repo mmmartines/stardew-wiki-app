@@ -5,7 +5,7 @@ import android.content.Context
 /**
  * Uma wiki que o app sabe ler: a wiki oficial (no idioma escolhido) ou a wiki de um mod de expansão.
  * [key] identifica a wiki em favoritos, histórico e cache: na oficial é o código do idioma ("pt", "en"…),
- * nos mods é um código próprio de 3 letras ("sve", "rsv"…), então não se confundem.
+ * nos mods é um código próprio de 3 letras ("sve", "sbv"), então não se confundem.
  */
 data class Wiki(
     val key: String,
@@ -79,35 +79,19 @@ object Wikis {
         )
     }
 
-    /** Mods de expansão com wiki própria (todas em inglês, no wiki.gg, licença CC BY-SA 4.0). */
     /**
-     * Mods com autorização dos autores para aparecer no app. Os outros ficam prontos no código,
-     * mas só entram quando o autor autorizar (é só acrescentar o código aqui).
-     *  - sbv Sunberry Village: skellady, 25/11/2026
+     * Mods de expansão com wiki própria (em inglês, no wiki.gg, licença CC BY-SA 4.0).
+     * Só entram mods com autorização dos autores:
      *  - sve Stardew Valley Expanded: FlashShifter, 02/12/2026
-     *  - fora a pedido: esc East Scarp (Lemurkat pediu em 28/11/2026 para não incluir por ora)
-     *  - aguardando: rsv (Rafseazz), mtv (Lumisteria pediu para falar de novo em dez/2026)
+     *  - sbv Sunberry Village: skellady, 25/11/2026
      */
-    private val APPROVED = setOf("sbv", "sve")
-
-    val mods: List<Wiki> by lazy { allMods.filter { it.key in APPROVED } }
-
-    private val allMods: List<Wiki> = listOf(
+    val mods: List<Wiki> = listOf(
         gg("sve", "stardewvalleyexpanded", "Stardew Valley Expanded", "SVE", "🌲",
             "Villagers", "Locations", "Festivals", "Quests", "Letters", "Crops", "Trees", "Fish", "Crafting",
             "Buildings", "Furniture", "Shops", "Bundles", "Monsters", "Weapons", "Artifacts"),
-        gg("rsv", "ridgesidevillage", "Ridgeside Village", "Ridgeside", "⛰️",
-            "Villagers", "Quests", "Festivals", "All Letters", "Fish", "Foraging", "Fruit Trees", "Cooking",
-            "Items", "Monsters", "Weapons", "Compatibility"),
         gg("sbv", "sunberryvillage", "Sunberry Village", "Sunberry", "🫐",
             "Villagers", "Locations", "Festivals", "Quests", "Special Orders", "Letters", "Crops", "Fish", "Cooking",
             "Crafting", "Artisan Goods", "Shops", "Monsters", "Weapons", "Artifacts", "Compatibility"),
-        gg("esc", "eastscarp", "East Scarp", "East Scarp", "🌊",
-            "Villagers", "Locations", "Festivals", "Quests", "Special Orders", "Letters", "Animals", "Crops", "Fish",
-            "Crafting", "Shops", "Compatibility"),
-        gg("mtv", "visitmountvapius", "Visit Mount Vapius", "Vapius", "🏔️",
-            "Villagers", "Locations", "Events", "Quests", "Animals", "Crops", "Trees", "Foraging", "Fish", "Cooking",
-            "Crafting", "Artisan Goods", "Buildings", "Furniture", "Clothing", "Bundles", "Monsters", "Minerals", "Artifacts"),
     )
 
     fun base(lang: String = Lang.code) = Wiki(
