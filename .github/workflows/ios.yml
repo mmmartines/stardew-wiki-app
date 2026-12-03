@@ -91,6 +91,9 @@ jobs:
           xcrun simctl ui "$UDID" appearance dark
           shot 12-inicio-escuro 14 -lang pt -screen home
           shot 13-artigo-escuro 16 -lang pt -screen article -page Chirívia
+          xcrun simctl ui "$UDID" appearance light
+          shot 14-mod-sve 30 -lang pt -screen article -page Sophia -src sve      # página de mod: faixa "Traduzir", sem traduzir sozinha
+          shot 15-mod-sunberry 30 -lang pt -screen article -page Sunberry_Village -src sbv
           xcrun simctl list runtimes > shots/runtimes.txt 2>&1 || true
           xcrun simctl spawn "$UDID" log show --last 5m --predicate 'process == "GuiaDoVale"' --style compact > shots/app-log.txt 2>/dev/null || true
 
